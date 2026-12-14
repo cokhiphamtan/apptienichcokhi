@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APP TIỆN ÍCH NHANH — Cơ Khí Phạm Tân</title>
+  <!-- Nạp Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Nạp font Inter hỗ trợ tiếng Việt rõ ràng -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#F0F4F8',
+              100: '#D9E2EC',
+              700: '#102A43',
+              800: '#0B1F3A',
+              900: '#071529',
+            },
+            crimson: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              600: '#DC2626',
+              700: '#B91C1C',
+            },
+            amberGold: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Chống tràn ngang trên điện thoại và thiết lập nền sáng sạch sẽ */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #FFFFFF;
+      color: #0B1F3A;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Cấu trúc .section > h2 và .utility > .utility-item / a.utility-card */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    @media (min-width: 640px) {
+      .section {
+        padding: 32px 24px 52px;
+      }
+    }
+
+    .section > h2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0B1F3A;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .section > h2 {
+        font-size: 1.35rem;
+      }
+    }
+
+    .utility {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .utility {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .utility {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+
+    .utility-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: #FFFFFF;
+      border: 1.5px solid #D9E2EC;
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px rgba(11, 31, 58, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
+    }
+
+    .utility-item:hover {
+      transform: translateY(-2px);
+      border-color: #0B1F3A;
+      box-shadow: 0 10px 24px rgba(11, 31, 58, 0.11);
+    }
+
+    .utility-card {
+      display: grid;
+      grid-template-columns: 4rem 1fr;
+      grid-template-rows: auto auto;
+      column-gap: 0.9rem;
+      row-gap: 0.25rem;
+      align-items: center;
+      flex: 1 1 auto;
+      padding: 1rem 1rem 0.85rem;
+      text-decoration: none;
+      color: #0B1F3A;
+    }
+
+    .utility-card img {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 4rem;
+      height: 4rem;
+      object-fit: cover;
+      border-radius: 0.85rem;
+      border: 1.5px solid #D9E2EC;
+      background-color: #0B1F3A;
+      flex-shrink: 0;
+    }
+
+    .utility-card b {
+      grid-column: 2;
+      grid-row: 1;
+      display: inline;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #0B1F3A;
+    }
+
+    .utility-card .new-blink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+      padding: 0.12rem 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 9999px;
+      background-color: #DC2626;
+      color: #FFFFFF;
+      border: 1px solid #FBBF24;
+      animation: pulseBadge 1.7s infinite ease-in-out;
+    }
+
+    .utility-card p {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 0.1rem 0 0 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #486581;
+    }
+
+    .utility-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem 0.8rem;
+      border-top: 1px dashed #D9E2EC;
+      background-color: #F8FAFC;
+    }
+
+    .utility-host {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #102A43;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid #BCCCDC;
+      background-color: #FFFFFF;
+      color: #0B1F3A;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .copy-link-btn:hover {
+      background-color: #0B1F3A;
+      border-color: #0B1F3A;
+      color: #FFFFFF;
+    }
+
+    .copy-link-btn.copied {
+      background-color: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .code-editor-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      line-height: 1.48;
+      tab-size: 2;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.75;
+        transform: scale(1.04);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .utility-item,
+      .utility-card .new-blink,
+      .copy-link-btn {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-navy-800 antialiased min-h-screen flex flex-col">
+  <!-- Thanh màu nhận diện thương hiệu trên đầu trang -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-crimson-600 via-amberGold-400 to-navy-800"></div>
+
+  <!-- Header thương hiệu Cơ Khí Phạm Tân, tìm kiếm nhanh & nút Cài đặt -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-navy-100">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Logo SVG cơ khí -->
+        <div class="w-11 h-11 rounded-2xl bg-navy-800 text-amberGold-400 flex items-center justify-center shrink-0 shadow-sm ring-2 ring-crimson-600/80">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-navy-800">
+              Cơ Khí Phạm Tân
+            </h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amberGold-100 text-amberGold-600 border border-amberGold-400">
+              Lao Bảo - Khe Sanh, Quảng Trị
+            </span>
+            <span id="headerAdminBadge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-crimson-600 text-white">
+              <span>ADMIN</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 truncate">
+            CS1: Xã Khe Sanh - Quảng Trị &nbsp;|&nbsp; CS2: Xã Lao Bảo - Quảng Trị
+          </p>
+        </div>
+      </div>
+
+      <!-- Ô tìm kiếm + nút Cài đặt (phân quyền Admin) -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+        <div class="relative flex-1 sm:w-64 md:w-72">
+          <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </span>
+          <input
+            id="searchUtilityInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Tìm tiện ích: vì kèo, báo giá..."
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-8 py-2.5 text-sm text-navy-800 placeholder:text-slate-400 focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-100 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Xóa tìm kiếm"
+            aria-label="Xóa tìm kiếm"
+            class="hidden absolute inset-y-0 right-2 flex items-center px-1.5 text-slate-400 hover:text-crimson-600 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="openSettingsBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-800 hover:bg-navy-900 active:scale-[0.99] text-white text-sm font-bold px-4 py-2.5 shadow-sm transition shrink-0 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amberGold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Cài đặt</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="flex-1">
+    <!-- Dòng trạng thái hiển thị số lượng tiện ích -->
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+      <div>
+        Đang hiển thị <strong id="visibleCount" class="text-navy-800">5</strong> tiện ích có sẵn liên kết web
+      </div>
+      <div class="text-slate-500">
+        Chạm thẻ để mở app ngay hoặc bấm <strong>Sao chép link</strong>
+      </div>
+    </div>
+
+    <!-- Khối .section > h2 + .utility hiển thị ngay 5 tiện ích mặc định -->
+    <div class='section'>
+      <h2>
+        <span class="inline-block w-2.5 h-6 rounded-full bg-crimson-600"></span>
+        <span>APP TIỆN ÍCH NHANH</span>
+      </h2>
+      <div class='utility'>
+        <a class='utility-card' href='https://tinhvikeosat.cokhiphamtan.io.vn//' target="_blank" rel="noopener noreferrer"><img alt='APP Tính vi kèo cho thợ' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkF5yI3Jlfa8q9F9tEDq1Yhs1YqzC0DQv592qpVCSFKpwZMeMlx6JVxhbEqvYqw5LeFyup4mXUYGNDEJDjJud97giYOxcC1p3WMxuzurfLAmCA3ehwkw2LLXd5JbM-BOOBUJ_MLnGki2WF90ygV-wJrEi15YY0FqLZap_SxCTHRSWzKeGHsEzOe75Tnq0o/s1024/icon-tinhvikeosat-nen-navy.png' onerror="this.onerror=null;this.src='https://placehold.co/128x128/0B1F3A/FBBF24?text=VK';" /><b>APP Tính vi kèo cho thợ &amp; Tính Nhanh</b><span class='new-blink'>New</span><p>Tính vi kèo cho thợ</p></a>
+        <a class='utility-card' href='https://baogiapro.cokhiphamtan.io.vn/' target="_blank" rel="noopener noreferrer"><img alt='APP Báo Giá &amp; Tính Nhanh' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjATJcAr409yElsTW0OHzrS7XnNzCzK_3x37bQRwY-2sIXgENwC01tVHgR11uv9oyCmLApTtC4oCxs8hsBnm9z2U8JYtWboCgyRpl0SIFQFlZrGYDWkcYPUti2-vZq3JCw_hpSzbAbTJODWNA-wlsq21eweVuO8cj9QyTZczqQ719b10S1Mgv35rBRBgAPh/s320/942638142_1039823552499411_7894140128090068517_n.jpg' onerror="this.onerror=null;this.src='https://placehold.co/128x128/DC2626/FFFFFF?text=BG';" /><b>APP Báo Giá &amp; Tính Nhanh</b><span class='new-blink'>New</span><p>Tính vật tư, báo giá nhanh cho khách</p></a>
+        <a class='utility-card' href='https://vattu.cokhiphamtan.io.vn/' target="_blank" rel="noopener noreferrer"><img alt='APP Quản Lý Chi Tiêu' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_T4VU_46BFmSwJE8aNgCoFmRnCub4HVHV4zTltj1ev4IpF4LcbVxQwWpcCCi-Bcs_gkumxzeEmvK0NqRzYc81GBQh-6b5EpfiDb6I086zkOzXYq2ONe6XViZZU7AkN0-DXnii1VjGrXy3lPzwbIkLY3hvNJqwT1LseCFbPWBYzCR7M2pb_zmEOPtoB6wc/s320/941203305_3662967457211963_5154194457107458928_n.jpg' onerror="this.onerror=null;this.src='https://placehold.co/128x128/102A43/FFFFFF?text=VT';" /><b>APP Quản Lý Chi Tiêu</b><span class='new-blink'>New</span><p>Theo dõi vật tư, chi tiêu theo từng người</p></a>
+        <a class='utility-card' href='https://chamcong.cokhiphamtan.io.vn/' target="_blank" rel="noopener noreferrer"><img alt='APP Chấm Công' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwyhpX2ARPj2Bs7Hqu55KQpp8Xiy-1GB1_w0HQ6i5QHY6K3bgYi1C8f3MVH4Ukqvkki-MX21MtSd5SSUQpGQC0Ih9tGIdU3FVK0yTdj8mC31TXGvdVqPTBOCYisfvnkZxYVihdGoC8p-3kTe4Mtn-HipAlErC3mbbdNT1UNUPtQemd36kc2kRA3wnev9UQ/s320/941887777_1626704068759662_6790773322959625806_n.jpg' onerror="this.onerror=null;this.src='https://placehold.co/128x128/071529/FBBF24?text=CC';" /><b>APP Chấm Công</b><span class='new-blink'>New</span><p>Chấm công thợ, tạm ứng, lương tháng</p></a>
+        <a class='utility-card' href='https://phamtanglass.cokhiphamtan.io.vn/' target="_blank" rel="noopener noreferrer"><img alt='APP Kính Cầu Thang' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyJHbnKEEVxrAu4asO0oQiz59bzEFVmHE4s-pKfkGBtAw6LaJRLW2-a-dpiXttwLG2eGxgPytuPVBr4CSdZl1LOTHjuJO-WYOh1liJVH0lG22jNqTb4wI2lLeoH5RalU3WOWbZYRoGse-nCVm26JPbZ77Ac_1SrgwlHPkjqiphICqq_x5JjYQPuMmqj4RZ/s320/943440292_1685970113256491_1531425590342112441_n%20%281%29.jpg' onerror="this.onerror=null;this.src='https://placehold.co/128x128/0B1F3A/FFFFFF?text=KC';" /><b>APP Kính Cầu Thang</b><span class='new-blink'>New</span><p>Tính kính cầu thang, đo L nghiêng - H cao</p></a>
+      </div>
+
+      <!-- Khung báo khi không tìm thấy tiện ích khớp từ khóa -->
+      <div id="emptySearchBox" class="hidden mt-6 rounded-2xl border border-navy-100 bg-navy-50 p-7 text-center">
+        <p class="text-base font-extrabold text-navy-800">Không tìm thấy tiện ích phù hợp</p>
+        <p class="mt-1 text-sm text-slate-600">Vui lòng thử lại từ khóa khác hoặc bấm nút bên dưới để hiển thị toàn bộ tiện ích.</p>
+        <button
+          id="resetSearchBtn"
+          type="button"
+          class="mt-4 inline-flex items-center justify-center rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-bold px-4 py-2.5 transition cursor-pointer"
+        >
+          Hiện tất cả tiện ích
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chân trang Cơ Khí Phạm Tân -->
+  <footer class="bg-navy-800 text-white border-t-4 border-amberGold-400">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <div>
+        <strong class="text-amberGold-400 font-extrabold">Cơ Khí Phạm Tân</strong> — CS1: Xã Khe Sanh • CS2: Xã Lao Bảo, Quảng Trị
+      </div>
+      <div class="text-xs sm:text-sm text-navy-100">
+        Hỗ trợ công cụ vi kèo, báo giá, vật tư, chấm công &amp; kính cầu thang
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Cài đặt có phân quyền Admin -->
+  <div
+    id="settingsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsModalTitle"
+    class="hidden fixed inset-0 z-50 bg-navy-900/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div class="bg-white w-full sm:max-w-3xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-navy-100 flex flex-col overflow-hidden">
+      <!-- Đầu Modal -->
+      <div class="px-5 py-4 border-b border-navy-100 bg-navy-50 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-600">
+              Cài đặt &amp; Phân quyền Admin
+            </p>
+            <span id="modalAuthStatusPill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">
+              Chưa đăng nhập Admin
+            </span>
+          </div>
+          <h2 id="settingsModalTitle" class="text-base sm:text-lg font-extrabold text-navy-800 truncate">
+            Quản lý Tiện ích Nhanh — Cơ Khí Phạm Tân
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="logoutAdminBtn"
+            type="button"
+            class="hidden items-center gap-1.5 rounded-xl border border-crimson-300 bg-white hover:bg-crimson-600 hover:text-white text-crimson-600 text-xs sm:text-sm font-bold px-3 py-2 transition cursor-pointer"
+          >
+            <span>Đăng xuất Admin</span>
+          </button>
+          <button
+            id="closeSettingsBtn"
+            type="button"
+            aria-label="Đóng Cài đặt"
+            class="w-10 h-10 rounded-xl border border-slate-300 bg-white hover:bg-crimson-50 hover:border-crimson-300 hover:text-crimson-600 flex items-center justify-center text-navy-800 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thân Modal -->
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Màn hình đăng nhập Admin khi chưa xác thực -->
+        <section id="adminLoginPanel" class="rounded-2xl border border-navy-100 bg-white p-5 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-800 text-amberGold-400 flex items-center justify-center shrink-0 font-extrabold">
+              AD
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-navy-800">Xác thực quyền Admin để mở Cài đặt</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Chỉ Admin mới có quyền tạo tiện ích nhanh, dán/sinh code HTML, sắp xếp, xóa hoặc khôi phục mặc định.
+                Mật khẩu mặc định ban đầu: <code class="px-1.5 py-0.5 rounded bg-amberGold-100 text-navy-800 font-bold">phamtan89</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3 max-w-md">
+            <div>
+              <label for="adminPasswordInput" class="block text-xs font-bold text-navy-800 mb-1">
+                Mật khẩu Admin
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="adminPasswordInput"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Nhập mật khẩu Admin (mặc định: phamtan89)"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-3.5 pr-20 py-2.5 text-sm text-navy-800 focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-100"
+                />
+                <button
+                  id="toggleLoginPassBtn"
+                  type="button"
+                  class="absolute right-2 px-2.5 py-1 rounded-lg text-xs font-bold text-navy-800 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Hiện
+                </button>
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer select-none">
+              <input
+                id="rememberAdminCheckbox"
+                type="checkbox"
+                checked
+                class="w-4 h-4 rounded border-slate-300 text-navy-800 focus:ring-navy-800"
+              />
+              <span>Ghi nhớ phiên Admin trên trình duyệt này</span>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                id="submitAdminLoginBtn"
+                type="button"
+                class="inline-flex items-center justify-center rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-bold px-5 py-2.5 transition cursor-pointer"
+              >
+                Đăng nhập Admin
+              </button>
+              <button
+                id="resetAdminPassDefaultBtn"
+                type="button"
+                class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition cursor-pointer"
+              >
+                Đặt lại mật khẩu gốc (phamtan89)
+              </button>
+            </div>
+          </div>
+
+          <!-- Thông báo trạng thái đăng nhập ngay trong modal -->
+          <div id="loginFeedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border"></div>
+        </section>
+
+        <!-- Khu vực quản trị đầy đủ sau khi đã đăng nhập Admin -->
+        <div id="adminWorkspacePanel" class="hidden space-y-6">
+          <!-- Thông báo trạng thái chung trong modal -->
+          <div id="adminStatusBanner" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold border"></div>
+
+          <!-- 1. Tạo tiện ích nhanh (Dán code trực tiếp hoặc Form tự sinh mã <a class='utility-card'>) -->
+          <section class="rounded-2xl border border-navy-100 bg-white p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-navy-800">Tạo tiện ích nhanh</h3>
+                <p class="text-xs sm:text-sm text-slate-500">
+                  Dán thẳng mã HTML tiện ích hoặc điền form để tự sinh thẻ <code class="text-navy-800 font-semibold">&lt;a class='utility-card'&gt;</code>.
+                </p>
+              </div>
+
+              <div class="inline-flex rounded-xl bg-navy-50 p-1 border border-navy-100 self-start">
+                <button
+                  id="tabDirectCodeBtn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-white transition cursor-pointer"
+                >
+                  Dán code trực tiếp
+                </button>
+                <button
+                  id="tabFormBuilderBtn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-navy-800 hover:bg-white transition cursor-pointer"
+                >
+                  Form &amp; Sinh code
+                </button>
+              </div>
+            </div>
+
+            <!-- Chế độ 1: Dán code HTML trực tiếp -->
+            <div id="directCodePanel" class="space-y-3">
+              <label for="rawHtmlInput" class="block text-xs sm:text-sm font-bold text-navy-800">
+                Dán mã HTML (<code class="text-crimson-600">&lt;a class='utility-card' ...&gt;...&lt;/a&gt;</code>):
+              </label>
+              <textarea
+                id="rawHtmlInput"
+                rows="4"
+                placeholder="<a class='utility-card' href='https://cuakinh.cokhiphamtan.io.vn/'><img alt='APP Tính Cửa Nhôm' loading='lazy' src='https://placehold.co/128x128/0B1F3A/FBBF24?text=CN'/><b>APP Tính Cửa Nhôm</b><span class='new-blink'>New</span><p>Tính cây nhôm, kính, phụ kiện nhanh</p></a>"
+                class="code-editor-area w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white p-3 text-xs sm:text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+              ></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  id="fillSampleCodeBtn"
+                  type="button"
+                  class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-navy-800 text-xs sm:text-sm font-semibold px-3.5 py-2 transition cursor-pointer"
+                >
+                  Chèn code mẫu
+                </button>
+                <button
+                  id="addDirectCodeBtn"
+                  type="button"
+                  class="rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-bold px-5 py-2.5 transition cursor-pointer"
+                >
+                  Thêm code trực tiếp
+                </button>
+              </div>
+            </div>
+
+            <!-- Chế độ 2: Điền form & tự sinh mã <a class='utility-card'> -->
+            <div id="formBuilderPanel" class="hidden space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="appNameInput" class="block text-xs font-bold text-navy-800 mb-1">Tên tiện ích *</label>
+                  <input
+                    id="appNameInput"
+                    type="text"
+                    placeholder="Ví dụ: APP Tính Cửa Nhôm Kính"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="appUrlInput" class="block text-xs font-bold text-navy-800 mb-1">Link web (URL) *</label>
+                  <input
+                    id="appUrlInput"
+                    type="url"
+                    placeholder="https://cuakinh.cokhiphamtan.io.vn/"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="appIconInput" class="block text-xs font-bold text-navy-800 mb-1">Link ảnh icon (tùy chọn)</label>
+                  <input
+                    id="appIconInput"
+                    type="url"
+                    placeholder="https://...jpg (để trống dùng ảnh mặc định)"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="appDescInput" class="block text-xs font-bold text-navy-800 mb-1">Mô tả ngắn *</label>
+                  <input
+                    id="appDescInput"
+                    type="text"
+                    placeholder="Ví dụ: Tính nhanh vật tư, báo giá cho khách"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label class="inline-flex items-center gap-2 text-sm font-semibold text-navy-800 cursor-pointer select-none">
+                  <input
+                    id="appNewBadgeCheckbox"
+                    type="checkbox"
+                    checked
+                    class="w-4 h-4 rounded border-slate-300 text-crimson-600 focus:ring-crimson-600"
+                  />
+                  <span>Gắn nhãn <strong class="text-crimson-600">New</strong> nhấp nháy</span>
+                </label>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    id="generateCardCodeBtn"
+                    type="button"
+                    class="rounded-xl border border-navy-800 text-navy-800 hover:bg-navy-50 text-xs sm:text-sm font-bold px-4 py-2 transition cursor-pointer"
+                  >
+                    Sinh mã &lt;a class='utility-card'&gt;
+                  </button>
+                  <button
+                    id="addFromFormBtn"
+                    type="button"
+                    class="rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold px-4 py-2 transition cursor-pointer"
+                  >
+                    Thêm vào danh sách
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="generatedCardCodeOutput" class="text-xs font-bold text-navy-800">
+                    Mã HTML tự sinh:
+                  </label>
+                  <button
+                    id="copyGeneratedCodeBtn"
+                    type="button"
+                    class="text-xs font-bold text-crimson-600 hover:underline cursor-pointer"
+                  >
+                    Copy đoạn code này
+                  </button>
+                </div>
+                <textarea
+                  id="generatedCardCodeOutput"
+                  rows="3"
+                  readonly
+                  placeholder="Bấm 'Sinh mã <a class=utility-card>' để xem đoạn code tự sinh..."
+                  class="code-editor-area w-full rounded-xl border border-slate-200 bg-slate-100 p-3 text-xs text-navy-800"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Danh sách tiện ích: Sắp xếp lên/xuống, xóa & khôi phục 5 app mặc định -->
+          <section class="rounded-2xl border border-navy-100 bg-navy-50/70 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-navy-800">
+                  Danh sách tiện ích (<span id="settingsTotalCount">5</span>)
+                </h3>
+                <p class="text-xs text-slate-600">
+                  Sắp xếp thứ tự hiển thị, copy từng thẻ hoặc khôi phục 5 tiện ích mặc định.
+                </p>
+              </div>
+              <button
+                id="restoreDefaultBtn"
+                type="button"
+                class="rounded-xl border border-crimson-300 bg-white hover:bg-crimson-600 hover:text-white text-crimson-600 text-xs sm:text-sm font-bold px-3.5 py-2 transition cursor-pointer"
+              >
+                Khôi phục 5 app mặc định
+              </button>
+            </div>
+            <div id="settingsUtilityList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </section>
+
+          <!-- 3. Sao chép toàn bộ mã HTML <div class='section'><h2>APP TIỆN ÍCH NHANH</h2>... -->
+          <section class="rounded-2xl border border-navy-100 bg-white p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-navy-800">Mã HTML toàn bộ danh sách</h3>
+                <p class="text-xs text-slate-500">
+                  Khung <code class="text-navy-800 font-semibold">&lt;div class='section'&gt;&lt;h2&gt;APP TIỆN ÍCH NHANH&lt;/h2&gt;...</code> sẵn sàng copy.
+                </p>
+              </div>
+              <button
+                id="copyAllSectionHtmlBtn"
+                type="button"
+                class="rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold px-4 py-2 transition cursor-pointer"
+              >
+                Copy toàn bộ mã HTML
+              </button>
+            </div>
+            <textarea
+              id="allSectionHtmlTextarea"
+              rows="6"
+              readonly
+              class="code-editor-area w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-navy-800"
+            ></textarea>
+          </section>
+
+          <!-- 4. Đổi / Đặt lại mật khẩu Admin -->
+          <section class="rounded-2xl border border-navy-100 bg-amberGold-50/60 p-4 sm:p-5 space-y-3">
+            <div>
+              <h3 class="text-base font-extrabold text-navy-800">Đổi / Đặt lại mật khẩu Admin</h3>
+              <p class="text-xs text-slate-600">
+                Mật khẩu được băm SHA-256 (có dự phòng an toàn khi mở trực tiếp file cục bộ). Ít nhất 4 ký tự.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="newAdminPassInput" class="block text-xs font-bold text-navy-800 mb-1">Mật khẩu Admin mới</label>
+                <input
+                  id="newAdminPassInput"
+                  type="password"
+                  placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="confirmAdminPassInput" class="block text-xs font-bold text-navy-800 mb-1">Xác nhận mật khẩu mới</label>
+                <input
+                  id="confirmAdminPassInput"
+                  type="password"
+                  placeholder="Nhập lại mật khẩu mới"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-navy-800 focus:border-navy-800 focus:outline-none"
+                />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="changeAdminPassBtn"
+                type="button"
+                class="rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold px-4 py-2 transition cursor-pointer"
+              >
+                Lưu mật khẩu mới
+              </button>
+              <button
+                id="resetPassInsideBtn"
+                type="button"
+                class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-navy-800 text-xs sm:text-sm font-semibold px-3.5 py-2 transition cursor-pointer"
+              >
+                Đặt lại về mặc định (phamtan89)
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nổi (không dùng alert/confirm) -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-200 max-w-[92vw] w-max"
+  >
+    <div class="flex items-center gap-2 rounded-xl bg-navy-800 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-lg border border-amberGold-400/70">
+      <span class="w-2.5 h-2.5 rounded-full bg-amberGold-400 shrink-0"></span>
+      <span id="copyToastMessage">Đã sao chép</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Khóa lưu trữ tách biệt rõ ràng, không tạo biến toàn cục gây xung đột
+      const STORAGE_KEYS = {
+        UTILITIES: 'CKPT_UTILITY_APPS_V2',
+        PASS_HASH: 'CKPT_ADMIN_PASS_HASH_V2',
+        ADMIN_SESSION: 'CKPT_ADMIN_AUTH_SESSION_V2',
+      };
+
+      const DEFAULT_ADMIN_PASS = 'phamtan89';
+      const DEFAULT_ICON_FALLBACK = 'https://placehold.co/128x128/0B1F3A/FBBF24?text=PT';
+
+      // 5 tiện ích mặc định của Cơ Khí Phạm Tân (Lao Bảo - Khe Sanh, Quảng Trị)
+      const DEFAULT_UTILITIES = [
+        {
+          id: 'default-tinh-vi-keo',
+          title: 'APP Tính vi kèo cho thợ & Tính Nhanh',
+          href: 'https://tinhvikeosat.cokhiphamtan.io.vn//',
+          imgSrc: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkF5yI3Jlfa8q9F9tEDq1Yhs1YqzC0DQv592qpVCSFKpwZMeMlx6JVxhbEqvYqw5LeFyup4mXUYGNDEJDjJud97giYOxcC1p3WMxuzurfLAmCA3ehwkw2LLXd5JbM-BOOBUJ_MLnGki2WF90ygV-wJrEi15YY0FqLZap_SxCTHRSWzKeGHsEzOe75Tnq0o/s1024/icon-tinhvikeosat-nen-navy.png',
+          imgAlt: 'APP Tính vi kèo cho thợ',
+          isNew: true,
+          desc: 'Tính vi kèo cho thợ',
+          isCustom: false,
+        },
+        {
+          id: 'default-bao-gia',
+          title: 'APP Báo Giá & Tính Nhanh',
+          href: 'https://baogiapro.cokhiphamtan.io.vn/',
+          imgSrc: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjATJcAr409yElsTW0OHzrS7XnNzCzK_3x37bQRwY-2sIXgENwC01tVHgR11uv9oyCmLApTtC4oCxs8hsBnm9z2U8JYtWboCgyRpl0SIFQFlZrGYDWkcYPUti2-vZq3JCw_hpSzbAbTJODWNA-wlsq21eweVuO8cj9QyTZczqQ719b10S1Mgv35rBRBgAPh/s320/942638142_1039823552499411_7894140128090068517_n.jpg',
+          imgAlt: 'APP Báo Giá & Tính Nhanh',
+          isNew: true,
+          desc: 'Tính vật tư, báo giá nhanh cho khách',
+          isCustom: false,
+        },
+        {
+          id: 'default-chi-tieu',
+          title: 'APP Quản Lý Chi Tiêu',
+          href: 'https://vattu.cokhiphamtan.io.vn/',
+          imgSrc: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_T4VU_46BFmSwJE8aNgCoFmRnCub4HVHV4zTltj1ev4IpF4LcbVxQwWpcCCi-Bcs_gkumxzeEmvK0NqRzYc81GBQh-6b5EpfiDb6I086zkOzXYq2ONe6XViZZU7AkN0-DXnii1VjGrXy3lPzwbIkLY3hvNJqwT1LseCFbPWBYzCR7M2pb_zmEOPtoB6wc/s320/941203305_3662967457211963_5154194457107458928_n.jpg',
+          imgAlt: 'APP Quản Lý Chi Tiêu',
+          isNew: true,
+          desc: 'Theo dõi vật tư, chi tiêu theo từng người',
+          isCustom: false,
+        },
+        {
+          id: 'default-cham-cong',
+          title: 'APP Chấm Công',
+          href: 'https://chamcong.cokhiphamtan.io.vn/',
+          imgSrc: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwyhpX2ARPj2Bs7Hqu55KQpp8Xiy-1GB1_w0HQ6i5QHY6K3bgYi1C8f3MVH4Ukqvkki-MX21MtSd5SSUQpGQC0Ih9tGIdU3FVK0yTdj8mC31TXGvdVqPTBOCYisfvnkZxYVihdGoC8p-3kTe4Mtn-HipAlErC3mbbdNT1UNUPtQemd36kc2kRA3wnev9UQ/s320/941887777_1626704068759662_6790773322959625806_n.jpg',
+          imgAlt: 'APP Chấm Công',
+          isNew: true,
+          desc: 'Chấm công thợ, tạm ứng, lương tháng',
+          isCustom: false,
+        },
+        {
+          id: 'default-kinh-cau-thang',
+          title: 'APP Kính Cầu Thang',
+          href: 'https://phamtanglass.cokhiphamtan.io.vn/',
+          imgSrc: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyJHbnKEEVxrAu4asO0oQiz59bzEFVmHE4s-pKfkGBtAw6LaJRLW2-a-dpiXttwLG2eGxgPytuPVBr4CSdZl1LOTHjuJO-WYOh1liJVH0lG22jNqTb4wI2lLeoH5RalU3WOWbZYRoGse-nCVm26JPbZ77Ac_1SrgwlHPkjqiphICqq_x5JjYQPuMmqj4RZ/s320/943440292_1685970113256491_1531425590342112441_n%20%281%29.jpg',
+          imgAlt: 'APP Kính Cầu Thang',
+          isNew: true,
+          desc: 'Tính kính cầu thang, đo L nghiêng - H cao',
+          isCustom: false,
+        },
+      ];
+
+      // Tập hợp tham chiếu DOM tập trung
+      const dom = {
+        searchInput: document.getElementById('searchUtilityInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        resetSearchBtn: document.getElementById('resetSearchBtn'),
+        emptySearchBox: document.getElementById('emptySearchBox'),
+        visibleCount: document.getElementById('visibleCount'),
+        utilityContainer: document.querySelector('.section .utility'),
+        headerAdminBadge: document.getElementById('headerAdminBadge'),
+
+        openSettingsBtn: document.getElementById('openSettingsBtn'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+        settingsModal: document.getElementById('settingsModal'),
+        modalAuthStatusPill: document.getElementById('modalAuthStatusPill'),
+        logoutAdminBtn: document.getElementById('logoutAdminBtn'),
+
+        adminLoginPanel: document.getElementById('adminLoginPanel'),
+        adminPasswordInput: document.getElementById('adminPasswordInput'),
+        toggleLoginPassBtn: document.getElementById('toggleLoginPassBtn'),
+        rememberAdminCheckbox: document.getElementById('rememberAdminCheckbox'),
+        submitAdminLoginBtn: document.getElementById('submitAdminLoginBtn'),
+        resetAdminPassDefaultBtn: document.getElementById('resetAdminPassDefaultBtn'),
+        loginFeedback: document.getElementById('loginFeedback'),
+
+        adminWorkspacePanel: document.getElementById('adminWorkspacePanel'),
+        adminStatusBanner: document.getElementById('adminStatusBanner'),
+
+        tabDirectCodeBtn: document.getElementById('tabDirectCodeBtn'),
+        tabFormBuilderBtn: document.getElementById('tabFormBuilderBtn'),
+        directCodePanel: document.getElementById('directCodePanel'),
+        formBuilderPanel: document.getElementById('formBuilderPanel'),
+
+        rawHtmlInput: document.getElementById('rawHtmlInput'),
+        fillSampleCodeBtn: document.getElementById('fillSampleCodeBtn'),
+        addDirectCodeBtn: document.getElementById('addDirectCodeBtn'),
+
+        appNameInput: document.getElementById('appNameInput'),
+        appUrlInput: document.getElementById('appUrlInput'),
+        appIconInput: document.getElementById('appIconInput'),
+        appDescInput: document.getElementById('appDescInput'),
+        appNewBadgeCheckbox: document.getElementById('appNewBadgeCheckbox'),
+        generateCardCodeBtn: document.getElementById('generateCardCodeBtn'),
+        addFromFormBtn: document.getElementById('addFromFormBtn'),
+        generatedCardCodeOutput: document.getElementById('generatedCardCodeOutput'),
+        copyGeneratedCodeBtn: document.getElementById('copyGeneratedCodeBtn'),
+
+        settingsTotalCount: document.getElementById('settingsTotalCount'),
+        settingsUtilityList: document.getElementById('settingsUtilityList'),
+        restoreDefaultBtn: document.getElementById('restoreDefaultBtn'),
+
+        allSectionHtmlTextarea: document.getElementById('allSectionHtmlTextarea'),
+        copyAllSectionHtmlBtn: document.getElementById('copyAllSectionHtmlBtn'),
+
+        newAdminPassInput: document.getElementById('newAdminPassInput'),
+        confirmAdminPassInput: document.getElementById('confirmAdminPassInput'),
+        changeAdminPassBtn: document.getElementById('changeAdminPassBtn'),
+        resetPassInsideBtn: document.getElementById('resetPassInsideBtn'),
+
+        copyToast: document.getElementById('copyToast'),
+        copyToastMessage: document.getElementById('copyToastMessage'),
+      };
+
+      // Trạng thái nội bộ thuần túy trong closure
+      let state = {
+        utilities: [],
+        isAdminLoggedIn: false,
+        toastTimer: null,
+      };
+
+      // Truy cập localStorage an toàn có try/catch
+      function safeStorageGet(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeStorageSet(key, value) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, String(value));
+            return true;
+          }
+        } catch (err) {
+          // Trả về false nếu bị chặn bộ nhớ trình duyệt
+        }
+        return false;
+      }
+
+      function safeStorageRemove(key) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (err) {
+          // Bỏ qua lỗi xóa bộ nhớ
+        }
+      }
+
+      // Hàm băm SHA-256 có dự phòng thuần JS an toàn khi chạy qua file:// hoặc môi trường thiếu crypto.subtle
+      function fallbackSha256Hex(str) {
+        const msg = String(str || '');
+        const k = [
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+        ];
+
+        const utf8Bytes = [];
+        for (let i = 0; i < msg.length; i += 1) {
+          const code = msg.charCodeAt(i);
+          if (code < 0x80) {
+            utf8Bytes.push(code);
+          } else if (code < 0x800) {
+            utf8Bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < msg.length) {
+            const next = msg.charCodeAt(i + 1);
+            const cp = 0x10000 + (((code & 0x3ff) << 10) | (next & 0x3ff));
+            utf8Bytes.push(
+              0xf0 | (cp >> 18),
+              0x80 | ((cp >> 12) & 0x3f),
+              0x80 | ((cp >> 6) & 0x3f),
+              0x80 | (cp & 0x3f)
+            );
+            i += 1;
+          } else {
+            utf8Bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+          }
+        }
+
+        const bitLen = utf8Bytes.length * 8;
+        utf8Bytes.push(0x80);
+        while ((utf8Bytes.length % 64) !== 56) {
+          utf8Bytes.push(0);
+        }
+
+        const highBits = Math.floor(bitLen / 0x100000000);
+        const lowBits = bitLen >>> 0;
+        for (let i = 3; i >= 0; i -= 1) {
+          utf8Bytes.push((highBits >>> (i * 8)) & 0xff);
+        }
+        for (let i = 3; i >= 0; i -= 1) {
+          utf8Bytes.push((lowBits >>> (i * 8)) & 0xff);
+        }
+
+        let h0 = 0x6a09e667;
+        let h1 = 0xbb67ae85;
+        let h2 = 0x3c6ef372;
+        let h3 = 0xa54ff53a;
+        let h4 = 0x510e527f;
+        let h5 = 0x9b05688c;
+        let h6 = 0x1f83d9ab;
+        let h7 = 0x5be0cd19;
+
+        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+
+        for (let offset = 0; offset < utf8Bytes.length; offset += 64) {
+          const w = new Array(64);
+          for (let i = 0; i < 16; i += 1) {
+            const idx = offset + i * 4;
+            w[i] =
+              ((utf8Bytes[idx] << 24) |
+                (utf8Bytes[idx + 1] << 16) |
+                (utf8Bytes[idx + 2] << 8) |
+                utf8Bytes[idx + 3]) >>> 0;
+          }
+          for (let i = 16; i < 64; i += 1) {
+            const s0 = rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+
+          let a = h0;
+          let b = h1;
+          let c = h2;
+          let d = h3;
+          let e = h4;
+          let f = h5;
+          let g = h6;
+          let h = h7;
+
+          for (let i = 0; i < 64; i += 1) {
+            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + k[i] + w[i]) >>> 0;
+            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+
+            h = g;
+            g = f;
+            f = e;
+            e = (d + temp1) >>> 0;
+            d = c;
+            c = b;
+            b = a;
+            a = (temp1 + temp2) >>> 0;
+          }
+
+          h0 = (h0 + a) >>> 0;
+          h1 = (h1 + b) >>> 0;
+          h2 = (h2 + c) >>> 0;
+          h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0;
+          h5 = (h5 + f) >>> 0;
+          h6 = (h6 + g) >>> 0;
+          h7 = (h7 + h) >>> 0;
+        }
+
+        return [h0, h1, h2, h3, h4, h5, h6, h7]
+          .map((n) => n.toString(16).padStart(8, '0'))
+          .join('');
+      }
+
+      async function hashAdminPassword(plainPassword) {
+        const salted = 'CKPT_SALT_V2::' + String(plainPassword || '');
+        try {
+          if (
+            window.crypto &&
+            window.crypto.subtle &&
+            typeof window.crypto.subtle.digest === 'function' &&
+            typeof TextEncoder !== 'undefined'
+          ) {
+            const encoder = new TextEncoder();
+            const digestBuffer = await window.crypto.subtle.digest('SHA-256', encoder.encode(salted));
+            const bytes = Array.from(new Uint8Array(digestBuffer));
+            return 'sha256:' + bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (err) {
+          // Tự động rơi về fallback SHA-256 khi môi trường không có crypto.subtle (ví dụ file://)
+        }
+        return 'js256:' + fallbackSha256Hex(salted);
+      }
+
+      async function ensureStoredPassHash() {
+        let currentHash = safeStorageGet(STORAGE_KEYS.PASS_HASH);
+        if (!currentHash) {
+          currentHash = await hashAdminPassword(DEFAULT_ADMIN_PASS);
+          safeStorageSet(STORAGE_KEYS.PASS_HASH, currentHash);
+        }
+        return currentHash;
+      }
+
+      // Hiển thị toast thông báo nổi
+      function showToast(message) {
+        if (!dom.copyToast || !dom.copyToastMessage) return;
+        dom.copyToastMessage.textContent = message;
+        dom.copyToast.classList.remove('opacity-0', 'translate-y-3');
+        dom.copyToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          dom.copyToast.classList.remove('opacity-100', 'translate-y-0');
+          dom.copyToast.classList.add('opacity-0', 'translate-y-3');
+        }, 2300);
+      }
+
+      // Hiển thị thông báo trạng thái ngay bên trong modal đăng nhập hoặc khu vực Admin
+      function setLoginFeedback(message, isError) {
+        if (!dom.loginFeedback) return;
+        dom.loginFeedback.textContent = message;
+        dom.loginFeedback.className =
+          'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border ' +
+          (isError
+            ? 'bg-crimson-50 text-crimson-700 border-crimson-200'
+            : 'bg-emerald-50 text-emerald-800 border-emerald-200');
+      }
+
+      function setAdminBanner(message, isError) {
+        if (!dom.adminStatusBanner) return;
+        dom.adminStatusBanner.textContent = message;
+        dom.adminStatusBanner.className =
+          'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold border ' +
+          (isError
+            ? 'bg-crimson-50 text-crimson-700 border-crimson-200'
+            : 'bg-emerald-50 text-emerald-800 border-emerald-200');
+      }
+
+      function clearModalFeedbacks() {
+        if (dom.loginFeedback) {
+          dom.loginFeedback.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border';
+          dom.loginFeedback.textContent = '';
+        }
+        if (dom.adminStatusBanner) {
+          dom.adminStatusBanner.className = 'hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold border';
+          dom.adminStatusBanner.textContent = '';
+        }
+      }
+
+      // Cập nhật giao diện theo trạng thái đăng nhập Admin
+      function syncAuthUI() {
+        const loggedIn = Boolean(state.isAdminLoggedIn);
+
+        if (dom.headerAdminBadge) {
+          dom.headerAdminBadge.classList.toggle('hidden', !loggedIn);
+          dom.headerAdminBadge.classList.toggle('inline-flex', loggedIn);
+        }
+
+        if (dom.modalAuthStatusPill) {
+          if (loggedIn) {
+            dom.modalAuthStatusPill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+            dom.modalAuthStatusPill.textContent = 'Đã xác thực Admin';
+          } else {
+            dom.modalAuthStatusPill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700';
+            dom.modalAuthStatusPill.textContent = 'Chưa đăng nhập Admin';
+          }
+        }
+
+        if (dom.logoutAdminBtn) {
+          dom.logoutAdminBtn.classList.toggle('hidden', !loggedIn);
+          dom.logoutAdminBtn.classList.toggle('inline-flex', loggedIn);
+        }
+
+        if (dom.adminLoginPanel) {
+          dom.adminLoginPanel.classList.toggle('hidden', loggedIn);
+        }
+
+        if (dom.adminWorkspacePanel) {
+          dom.adminWorkspacePanel.classList.toggle('hidden', !loggedIn);
+        }
+
+        if (loggedIn) {
+          renderSettingsManager();
+        }
+      }
+
+      // Sao chép văn bản an toàn với dự phòng execCommand('copy')
+      function copyTextSafe(text, onSuccess) {
+        const value = String(text || '');
+        if (!value) return;
+
+        const finish = () => {
+          if (typeof onSuccess === 'function') onSuccess();
+        };
+
+        const fallback = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) {
+              finish();
+            } else {
+              showToast('Không thể sao chép tự động trên thiết bị này.');
+            }
+          } catch (err) {
+            showToast('Trình duyệt không hỗ trợ sao chép tự động.');
+          }
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(value).then(finish).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // Tải & lưu danh sách tiện ích qua localStorage có try/catch
+      function loadUtilities() {
+        const raw = safeStorageGet(STORAGE_KEYS.UTILITIES);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed.filter((item) => item && typeof item.href === 'string' && typeof item.title === 'string');
+            }
+          } catch (err) {
+            // Dữ liệu lỗi thì khôi phục mặc định an toàn
+          }
+        }
+        return DEFAULT_UTILITIES.map((u) => ({ ...u }));
+      }
+
+      function saveUtilities() {
+        const saved = safeStorageSet(STORAGE_KEYS.UTILITIES, JSON.stringify(state.utilities));
+        if (!saved && state.isAdminLoggedIn) {
+          setAdminBanner('Đã cập nhật trên phiên hiện tại (trình duyệt đang chặn lưu localStorage).', true);
+        }
+      }
+
+      function normalizeSearch(text) {
+        return String(text || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function isValidHttpUrl(urlStr) {
+        try {
+          const u = new URL(String(urlStr || '').trim());
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function buildCardHtml(item) {
+        const href = escapeHtml(item.href);
+        const img = escapeHtml(item.imgSrc || DEFAULT_ICON_FALLBACK);
+        const alt = escapeHtml(item.imgAlt || item.title);
+        const title = escapeHtml(item.title);
+        const desc = escapeHtml(item.desc);
+        const badge = item.isNew !== false ? `<span class='new-blink'>New</span>` : '';
+        return `<a class='utility-card' href='${href}'><img alt='${alt}' loading='lazy' src='${img}'/><b>${title}</b>${badge}<p>${desc}</p></a>`;
+      }
+
+      function buildFullSectionHtml() {
+        const cards = state.utilities.map((u) => '  ' + buildCardHtml(u)).join('\n');
+        return `<div class='section'>\n  <h2>APP TIỆN ÍCH NHANH</h2>\n  <div class='utility'>\n${cards}\n  </div>\n</div>`;
+      }
+
+      function parseHtmlCards(rawHtml) {
+        const trimmed = String(rawHtml || '').trim();
+        if (!trimmed) {
+          throw new Error('Vui lòng dán mã HTML tiện ích trước khi thêm.');
+        }
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(`<div>${trimmed}</div>`, 'text/html');
+        let anchors = Array.from(doc.querySelectorAll('a.utility-card'));
+        if (anchors.length === 0) {
+          anchors = Array.from(doc.querySelectorAll('a'));
+        }
+        if (anchors.length === 0) {
+          throw new Error('Không tìm thấy thẻ <a> hoặc <a class="utility-card"> hợp lệ trong đoạn code.');
+        }
+
+        const items = [];
+        anchors.forEach((a, idx) => {
+          const href = (a.getAttribute('href') || '').trim();
+          if (!isValidHttpUrl(href)) {
+            throw new Error(`Thẻ thứ ${idx + 1} có link href không hợp lệ (cần http:// hoặc https://).`);
+          }
+
+          const imgEl = a.querySelector('img');
+          const rawImg = imgEl ? (imgEl.getAttribute('src') || '').trim() : '';
+          const imgSrc = isValidHttpUrl(rawImg) ? rawImg : DEFAULT_ICON_FALLBACK;
+          const imgAlt = imgEl ? (imgEl.getAttribute('alt') || '').trim() : '';
+
+          const bEl = a.querySelector('b, strong, h3, h4');
+          let title = bEl ? bEl.textContent.trim() : '';
+          if (!title) {
+            const clone = a.cloneNode(true);
+            clone.querySelectorAll('img, p, .new-blink').forEach((el) => el.remove());
+            title = clone.textContent.trim();
+          }
+          if (!title) {
+            throw new Error(`Thẻ thứ ${idx + 1} thiếu tên tiện ích.`);
+          }
+
+          const pEl = a.querySelector('p');
+          const desc = pEl ? pEl.textContent.trim() : 'Tiện ích nhanh Cơ Khí Phạm Tân';
+          const isNew = Boolean(a.querySelector('.new-blink')) || /\bnew\b/i.test(a.textContent || '');
+
+          items.push({
+            id: 'custom-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 6),
+            title,
+            href,
+            imgSrc,
+            imgAlt: imgAlt || title,
+            isNew,
+            desc,
+            isCustom: true,
+          });
+        });
+
+        return items;
+      }
+
+      // Render lưới tiện ích chính cho khách hàng
+      function renderUtilitiesGrid() {
+        if (!dom.utilityContainer) return;
+        dom.utilityContainer.innerHTML = '';
+
+        state.utilities.forEach((item) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'utility-item';
+
+          const link = document.createElement('a');
+          link.className = 'utility-card';
+          link.href = item.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          const img = document.createElement('img');
+          img.alt = item.imgAlt || item.title;
+          img.loading = 'lazy';
+          img.src = item.imgSrc || DEFAULT_ICON_FALLBACK;
+          img.addEventListener('error', function onImgError() {
+            if (this.dataset.fallbackApplied === '1') return;
+            this.dataset.fallbackApplied = '1';
+            this.src = DEFAULT_ICON_FALLBACK;
+          });
+
+          const b = document.createElement('b');
+          b.textContent = item.title;
+
+          link.appendChild(img);
+          link.appendChild(b);
+
+          if (item.isNew !== false) {
+            const badge = document.createElement('span');
+            badge.className = 'new-blink';
+            badge.textContent = 'New';
+            link.appendChild(badge);
+          }
+
+          const p = document.createElement('p');
+          p.textContent = item.desc;
+          link.appendChild(p);
+
+          link.dataset.searchKey = normalizeSearch(`${item.title} ${item.desc} ${item.href}`);
+
+          const footer = document.createElement('div');
+          footer.className = 'utility-footer';
+
+          const hostSpan = document.createElement('span');
+          hostSpan.className = 'utility-host';
+          try {
+            hostSpan.textContent = new URL(item.href).hostname;
+          } catch (err) {
+            hostSpan.textContent = item.href;
+          }
+          hostSpan.title = item.href;
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-link-btn';
+          copyBtn.setAttribute('aria-label', 'Sao chép link ' + item.title);
+          copyBtn.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Sao chép link</span>
+          `;
+
+          copyBtn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            copyTextSafe(item.href, () => {
+              const oldHtml = copyBtn.innerHTML;
+              copyBtn.classList.add('copied');
+              copyBtn.innerHTML = '<span>Đã chép</span>';
+              setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                copyBtn.innerHTML = oldHtml;
+              }, 1500);
+              showToast('Đã sao chép link: ' + item.title);
+            });
+          });
+
+          footer.appendChild(hostSpan);
+          footer.appendChild(copyBtn);
+
+          wrap.appendChild(link);
+          wrap.appendChild(footer);
+          dom.utilityContainer.appendChild(wrap);
+        });
+
+        filterUtilities();
+        if (state.isAdminLoggedIn) {
+          renderSettingsManager();
+        }
+      }
+
+      // Render danh sách quản lý & cập nhật textarea HTML toàn bộ danh sách
+      function renderSettingsManager() {
+        if (!state.isAdminLoggedIn) return;
+
+        if (dom.settingsTotalCount) {
+          dom.settingsTotalCount.textContent = String(state.utilities.length);
+        }
+        if (dom.allSectionHtmlTextarea) {
+          dom.allSectionHtmlTextarea.value = buildFullSectionHtml();
+        }
+        if (!dom.settingsUtilityList) return;
+
+        dom.settingsUtilityList.innerHTML = '';
+        state.utilities.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 rounded-xl border border-navy-100 bg-white px-3 py-2';
+
+          const left = document.createElement('div');
+          left.className = 'min-w-0 flex-1';
+
+          const titleLine = document.createElement('div');
+          titleLine.className = 'flex items-center gap-1.5 flex-wrap';
+
+          const t = document.createElement('span');
+          t.className = 'text-xs sm:text-sm font-bold text-navy-800 truncate';
+          t.textContent = `${idx + 1}. ${item.title}`;
+          titleLine.appendChild(t);
+
+          if (item.isCustom) {
+            const tag = document.createElement('span');
+            tag.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amberGold-100 text-navy-800 border border-amberGold-400';
+            tag.textContent = 'Mới thêm';
+            titleLine.appendChild(tag);
+          }
+
+          const sub = document.createElement('p');
+          sub.className = 'text-[11px] text-slate-500 truncate';
+          sub.textContent = item.href;
+
+          left.appendChild(titleLine);
+          left.appendChild(sub);
+
+          const btns = document.createElement('div');
+          btns.className = 'flex items-center gap-1 shrink-0';
+
+          // Nút đưa lên ↑
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'px-2 py-1 rounded-lg border border-slate-200 hover:bg-navy-50 text-xs font-bold text-navy-800 disabled:opacity-35 cursor-pointer';
+          upBtn.textContent = '↑';
+          upBtn.title = 'Chuyển lên';
+          upBtn.disabled = idx === 0;
+          upBtn.addEventListener('click', () => {
+            if (idx <= 0) return;
+            const copy = state.utilities.slice();
+            const temp = copy[idx - 1];
+            copy[idx - 1] = copy[idx];
+            copy[idx] = temp;
+            state.utilities = copy;
+            saveUtilities();
+            renderUtilitiesGrid();
+            setAdminBanner(`Đã chuyển "${item.title}" lên vị trí ${idx}.`, false);
+          });
+
+          // Nút đưa xuống ↓
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'px-2 py-1 rounded-lg border border-slate-200 hover:bg-navy-50 text-xs font-bold text-navy-800 disabled:opacity-35 cursor-pointer';
+          downBtn.textContent = '↓';
+          downBtn.title = 'Chuyển xuống';
+          downBtn.disabled = idx === state.utilities.length - 1;
+          downBtn.addEventListener('click', () => {
+            if (idx >= state.utilities.length - 1) return;
+            const copy = state.utilities.slice();
+            const temp = copy[idx + 1];
+            copy[idx + 1] = copy[idx];
+            copy[idx] = temp;
+            state.utilities = copy;
+            saveUtilities();
+            renderUtilitiesGrid();
+            setAdminBanner(`Đã chuyển "${item.title}" xuống vị trí ${idx + 2}.`, false);
+          });
+
+          // Nút copy mã thẻ HTML
+          const copyCardBtn = document.createElement('button');
+          copyCardBtn.type = 'button';
+          copyCardBtn.className = 'px-2.5 py-1 rounded-lg border border-slate-200 hover:border-navy-800 text-xs font-semibold text-navy-800 cursor-pointer';
+          copyCardBtn.textContent = 'Copy code';
+          copyCardBtn.addEventListener('click', () => {
+            copyTextSafe(buildCardHtml(item), () => {
+              showToast('Đã copy mã thẻ: ' + item.title);
+            });
+          });
+
+          btns.appendChild(upBtn);
+          btns.appendChild(downBtn);
+          btns.appendChild(copyCardBtn);
+
+          // Nút xóa
+          if (state.utilities.length > 1) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'px-2.5 py-1 rounded-lg border border-crimson-200 hover:bg-crimson-600 hover:text-white text-xs font-semibold text-crimson-600 cursor-pointer';
+            delBtn.textContent = 'Xóa';
+            delBtn.addEventListener('click', () => {
+              state.utilities = state.utilities.filter((u) => u.id !== item.id);
+              saveUtilities();
+              renderUtilitiesGrid();
+              setAdminBanner(`Đã xóa tiện ích "${item.title}".`, false);
+            });
+            btns.appendChild(delBtn);
+          }
+
+          row.appendChild(left);
+          row.appendChild(btns);
+          dom.settingsUtilityList.appendChild(row);
+        });
+      }
+
+      // Lọc tiện ích theo từ khóa
+      function filterUtilities() {
+        if (!dom.utilityContainer) return;
+        const query = normalizeSearch(dom.searchInput ? dom.searchInput.value : '');
+        const cards = Array.from(dom.utilityContainer.querySelectorAll('.utility-item'));
+        let visible = 0;
+
+        cards.forEach((wrap) => {
+          const link = wrap.querySelector('a.utility-card');
+          const key = link ? (link.dataset.searchKey || '') : normalizeSearch(wrap.textContent);
+          const matched = !query || key.includes(query);
+          wrap.style.display = matched ? '' : 'none';
+          if (matched) visible += 1;
+        });
+
+        if (dom.visibleCount) {
+          dom.visibleCount.textContent = String(visible);
+        }
+        if (dom.clearSearchBtn) {
+          dom.clearSearchBtn.classList.toggle('hidden', !query);
+        }
+        if (dom.emptySearchBox) {
+          dom.emptySearchBox.classList.toggle('hidden', visible > 0);
+        }
+      }
+
+      // Xử lý đăng nhập Admin
+      async function handleAdminLogin() {
+        if (!dom.adminPasswordInput) return;
+        const inputPass = dom.adminPasswordInput.value;
+        if (!inputPass) {
+          setLoginFeedback('Vui lòng nhập mật khẩu Admin.', true);
+          dom.adminPasswordInput.focus();
+          return;
+        }
+
+        const storedHash = await ensureStoredPassHash();
+        const inputHash = await hashAdminPassword(inputPass);
+
+        if (inputHash === storedHash) {
+          state.isAdminLoggedIn = true;
+          dom.adminPasswordInput.value = '';
+          if (dom.rememberAdminCheckbox && dom.rememberAdminCheckbox.checked) {
+            safeStorageSet(STORAGE_KEYS.ADMIN_SESSION, '1');
+          } else {
+            safeStorageRemove(STORAGE_KEYS.ADMIN_SESSION);
+          }
+          clearModalFeedbacks();
+          syncAuthUI();
+          setAdminBanner('Đăng nhập Admin thành công. Bạn có thể tạo tiện ích, sắp xếp hoặc xuất mã HTML.', false);
+          showToast('Đã mở chế độ Admin');
+        } else {
+          setLoginFeedback('Mật khẩu Admin không đúng. Vui lòng thử lại.', true);
+        }
+      }
+
+      // Đăng xuất Admin
+      function handleAdminLogout() {
+        state.isAdminLoggedIn = false;
+        safeStorageRemove(STORAGE_KEYS.ADMIN_SESSION);
+        clearModalFeedbacks();
+        if (dom.adminPasswordInput) {
+          dom.adminPasswordInput.value = '';
+        }
+        syncAuthUI();
+        setLoginFeedback('Đã đăng xuất khỏi chế độ Admin.', false);
+        showToast('Đã đăng xuất Admin');
+      }
+
+      // Đặt lại mật khẩu Admin về mặc định (phamtan89)
+      async function handleResetPasswordToDefault() {
+        const defaultHash = await hashAdminPassword(DEFAULT_ADMIN_PASS);
+        safeStorageSet(STORAGE_KEYS.PASS_HASH, defaultHash);
+        if (dom.newAdminPassInput) dom.newAdminPassInput.value = '';
+        if (dom.confirmAdminPassInput) dom.confirmAdminPassInput.value = '';
+
+        if (state.isAdminLoggedIn) {
+          setAdminBanner(`Đã đặt lại mật khẩu Admin về mặc định (${DEFAULT_ADMIN_PASS}).`, false);
+        } else {
+          setLoginFeedback(`Đã đặt lại mật khẩu về mặc định (${DEFAULT_ADMIN_PASS}). Bạn có thể đăng nhập ngay.`, false);
+        }
+        showToast('Đã đặt lại mật khẩu mặc định');
+      }
+
+      // Đổi mật khẩu Admin mới
+      async function handleChangePassword() {
+        if (!state.isAdminLoggedIn) {
+          setLoginFeedback('Vui lòng đăng nhập Admin trước khi đổi mật khẩu.', true);
+          return;
+        }
+        const pass1 = dom.newAdminPassInput ? dom.newAdminPassInput.value : '';
+        const pass2 = dom.confirmAdminPassInput ? dom.confirmAdminPassInput.value : '';
+
+        if (pass1.length < 4) {
+          setAdminBanner('Mật khẩu mới phải có ít nhất 4 ký tự.', true);
+          return;
+        }
+        if (pass1 !== pass2) {
+          setAdminBanner('Xác nhận mật khẩu mới không khớp.', true);
+          return;
+        }
+
+        const newHash = await hashAdminPassword(pass1);
+        safeStorageSet(STORAGE_KEYS.PASS_HASH, newHash);
+        if (dom.newAdminPassInput) dom.newAdminPassInput.value = '';
+        if (dom.confirmAdminPassInput) dom.confirmAdminPassInput.value = '';
+        setAdminBanner('Đã lưu mật khẩu Admin mới thành công.', false);
+        showToast('Đã đổi mật khẩu Admin');
+      }
+
+      // Mở & đóng modal Cài đặt
+      function openSettingsModal() {
+        if (!dom.settingsModal) return;
+        dom.settingsModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        clearModalFeedbacks();
+        syncAuthUI();
+        if (!state.isAdminLoggedIn && dom.adminPasswordInput) {
+          setTimeout(() => {
+            try {
+              dom.adminPasswordInput.focus();
+            } catch (err) {
+              // Bỏ qua lỗi focus
+            }
+          }, 60);
+        }
+      }
+
+      function closeSettingsModal() {
+        if (!dom.settingsModal) return;
+        dom.settingsModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // Chuyển tab Dán code trực tiếp / Form & Sinh code
+      function switchCreateMode(mode) {
+        const direct = mode === 'direct';
+        if (dom.directCodePanel) dom.directCodePanel.classList.toggle('hidden', !direct);
+        if (dom.formBuilderPanel) dom.formBuilderPanel.classList.toggle('hidden', direct);
+
+        if (dom.tabDirectCodeBtn) {
+          dom.tabDirectCodeBtn.className = direct
+            ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-white transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-navy-800 hover:bg-white transition cursor-pointer';
+        }
+        if (dom.tabFormBuilderBtn) {
+          dom.tabFormBuilderBtn.className = !direct
+            ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-white transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-navy-800 hover:bg-white transition cursor-pointer';
+        }
+      }
+
+      function readFormUtilityDraft() {
+        const title = (dom.appNameInput ? dom.appNameInput.value : '').trim();
+        const href = (dom.appUrlInput ? dom.appUrlInput.value : '').trim();
+        const rawIcon = (dom.appIconInput ? dom.appIconInput.value : '').trim();
+        const desc = (dom.appDescInput ? dom.appDescInput.value : '').trim();
+        const isNew = dom.appNewBadgeCheckbox ? Boolean(dom.appNewBadgeCheckbox.checked) : true;
+
+        if (!title) throw new Error('Vui lòng nhập Tên tiện ích.');
+        if (!isValidHttpUrl(href)) throw new Error('Link web chưa hợp lệ (cần bắt đầu bằng http:// hoặc https://).');
+        if (rawIcon && !isValidHttpUrl(rawIcon)) throw new Error('Link ảnh icon chưa hợp lệ.');
+        if (!desc) throw new Error('Vui lòng nhập Mô tả ngắn cho tiện ích.');
+
+        return {
+          id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          title,
+          href,
+          imgSrc: rawIcon || DEFAULT_ICON_FALLBACK,
+          imgAlt: title,
+          isNew,
+          desc,
+          isCustom: true,
+        };
+      }
+
+      // Gắn toàn bộ sự kiện thuần túy an toàn
+      function bindEvents() {
+        if (dom.searchInput) {
+          dom.searchInput.addEventListener('input', filterUtilities);
+        }
+        if (dom.clearSearchBtn) {
+          dom.clearSearchBtn.addEventListener('click', () => {
+            if (dom.searchInput) {
+              dom.searchInput.value = '';
+              dom.searchInput.focus();
+            }
+            filterUtilities();
+          });
+        }
+        if (dom.resetSearchBtn) {
+          dom.resetSearchBtn.addEventListener('click', () => {
+            if (dom.searchInput) {
+              dom.searchInput.value = '';
+              dom.searchInput.focus();
+            }
+            filterUtilities();
+          });
+        }
+
+        if (dom.openSettingsBtn) {
+          dom.openSettingsBtn.addEventListener('click', openSettingsModal);
+        }
+        if (dom.closeSettingsBtn) {
+          dom.closeSettingsBtn.addEventListener('click', closeSettingsModal);
+        }
+        if (dom.settingsModal) {
+          dom.settingsModal.addEventListener('click', (ev) => {
+            if (ev.target === dom.settingsModal) {
+              closeSettingsModal();
+            }
+          });
+        }
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && dom.settingsModal && !dom.settingsModal.classList.contains('hidden')) {
+            closeSettingsModal();
+          }
+        });
+
+        // Đăng nhập / đăng xuất / mật khẩu Admin
+        if (dom.toggleLoginPassBtn && dom.adminPasswordInput) {
+          dom.toggleLoginPassBtn.addEventListener('click', () => {
+            const isPass = dom.adminPasswordInput.type === 'password';
+            dom.adminPasswordInput.type = isPass ? 'text' : 'password';
+            dom.toggleLoginPassBtn.textContent = isPass ? 'Ẩn' : 'Hiện';
+          });
+        }
+        if (dom.submitAdminLoginBtn) {
+          dom.submitAdminLoginBtn.addEventListener('click', handleAdminLogin);
+        }
+        if (dom.adminPasswordInput) {
+          dom.adminPasswordInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              handleAdminLogin();
+            }
+          });
+        }
+        if (dom.logoutAdminBtn) {
+          dom.logoutAdminBtn.addEventListener('click', handleAdminLogout);
+        }
+        if (dom.resetAdminPassDefaultBtn) {
+          dom.resetAdminPassDefaultBtn.addEventListener('click', handleResetPasswordToDefault);
+        }
+        if (dom.resetPassInsideBtn) {
+          dom.resetPassInsideBtn.addEventListener('click', handleResetPasswordToDefault);
+        }
+        if (dom.changeAdminPassBtn) {
+          dom.changeAdminPassBtn.addEventListener('click', handleChangePassword);
+        }
+
+        // Chuyển chế độ tạo tiện ích nhanh
+        if (dom.tabDirectCodeBtn) {
+          dom.tabDirectCodeBtn.addEventListener('click', () => switchCreateMode('direct'));
+        }
+        if (dom.tabFormBuilderBtn) {
+          dom.tabFormBuilderBtn.addEventListener('click', () => switchCreateMode('form'));
+        }
+
+        // Chèn code mẫu & thêm code trực tiếp
+        if (dom.fillSampleCodeBtn && dom.rawHtmlInput) {
+          dom.fillSampleCodeBtn.addEventListener('click', () => {
+            if (!state.isAdminLoggedIn) return;
+            dom.rawHtmlInput.value = `<a class='utility-card' href='https://cuakinh.cokhiphamtan.io.vn/'><img alt='APP Tính Cửa Nhôm' loading='lazy' src='https://placehold.co/128x128/0B1F3A/FBBF24?text=CN'/><b>APP Tính Cửa Nhôm</b><span class='new-blink'>New</span><p>Tính cây nhôm, kính, phụ kiện nhanh</p></a>`;
+            setAdminBanner('Đã chèn mã mẫu. Hãy bấm "Thêm code trực tiếp" để thêm vào danh sách.', false);
+          });
+        }
+
+        if (dom.addDirectCodeBtn && dom.rawHtmlInput) {
+          dom.addDirectCodeBtn.addEventListener('click', () => {
+            if (!state.isAdminLoggedIn) {
+              setLoginFeedback('Vui lòng đăng nhập Admin trước khi thêm tiện ích.', true);
+              return;
+            }
+            try {
+              const added = parseHtmlCards(dom.rawHtmlInput.value);
+              state.utilities = state.utilities.concat(added);
+              saveUtilities();
+              renderUtilitiesGrid();
+              dom.rawHtmlInput.value = '';
+              setAdminBanner(`Đã thêm thành công ${added.length} tiện ích từ mã HTML.`, false);
+              showToast(`Đã thêm ${added.length} tiện ích mới`);
+            } catch (err) {
+              setAdminBanner(err.message || 'Mã HTML chưa hợp lệ.', true);
+            }
+          });
+        }
+
+        // Sinh mã <a class='utility-card'> & thêm từ form
+        if (dom.generateCardCodeBtn && dom.generatedCardCodeOutput) {
+          dom.generateCardCodeBtn.addEventListener('click', () => {
+            if (!state.isAdminLoggedIn) return;
+            try {
+              const draft = readFormUtilityDraft();
+              dom.generatedCardCodeOutput.value = buildCardHtml(draft);
+              setAdminBanner('Đã sinh mã <a class="utility-card"> thành công.', false);
+            } catch (err) {
+              setAdminBanner(err.message, true);
+            }
+          });
+        }
+
+        if (dom.addFromFormBtn) {
+          dom.addFromFormBtn.addEventListener('click', () => {
+            if (!state.isAdminLoggedIn) {
+              setLoginFeedback('Vui lòng đăng nhập Admin trước khi thêm tiện ích.', true);
+              return;
+            }
+            try {
+              const newItem = readFormUtilityDraft();
+              if (dom.generatedCardCodeOutput) {
+                dom.generatedCardCodeOutput.value = buildCardHtml(newItem);
+              }
+              state.utilities.push(newItem);
+              saveUtilities();
+              renderUtilitiesGrid();
+
+              if (dom.appNameInput) dom.appNameInput.value = '';
+              if (dom.appUrlInput) dom.appUrlInput.value = '';
+              if (dom.appIconInput) dom.appIconInput.value = '';
+              if (dom.appDescInput) dom.appDescInput.value = '';
+
+              setAdminBanner(`Đã thêm tiện ích "${newItem.title}" thành công.`, false);
+              showToast('Đã thêm: ' + newItem.title);
+            } catch (err) {
+              setAdminBanner(err.message, true);
+            }
+          });
+        }
+
+        if (dom.copyGeneratedCodeBtn && dom.generatedCardCodeOutput) {
+          dom.copyGeneratedCodeBtn.addEventListener('click', () => {
+            if (!dom.generatedCardCodeOutput.value.trim()) {
+              setAdminBanner('Chưa có mã tự sinh để sao chép.', true);
+              return;
+            }
+            copyTextSafe(dom.generatedCardCodeOutput.value, () => {
+              showToast('Đã copy đoạn mã thẻ tiện ích');
+            });
+          });
+        }
+
+        // Khôi phục 5 tiện ích mặc định
+        if (dom.restoreDefaultBtn) {
+          dom.restoreDefaultBtn.addEventListener('click', () => {
+            if (!state.isAdminLoggedIn) return;
+            state.utilities = DEFAULT_UTILITIES.map((u) => ({ ...u }));
+            saveUtilities();
+            renderUtilitiesGrid();
+            setAdminBanner('Đã khôi phục mặc định 5 tiện ích ban đầu của Cơ Khí Phạm Tân.', false);
+            showToast('Đã khôi phục 5 app mặc định');
+          });
+        }
+
+        // Copy toàn bộ mã HTML <div class='section'><h2>APP TIỆN ÍCH NHANH</h2>...
+        if (dom.copyAllSectionHtmlBtn && dom.allSectionHtmlTextarea) {
+          dom.copyAllSectionHtmlBtn.addEventListener('click', () => {
+            if (!state.isAdminLoggedIn) return;
+            const fullHtml = buildFullSectionHtml();
+            dom.allSectionHtmlTextarea.value = fullHtml;
+            copyTextSafe(fullHtml, () => {
+              setAdminBanner('Đã copy toàn bộ mã HTML <div class="section"><h2>APP TIỆN ÍCH NHANH</h2>... vào bộ nhớ tạm.', false);
+              showToast('Đã copy toàn bộ mã HTML');
+            });
+          });
+        }
+      }
+
+      // Khởi tạo ứng dụng an toàn
+      async function initApp() {
+        await ensureStoredPassHash();
+        state.isAdminLoggedIn = safeStorageGet(STORAGE_KEYS.ADMIN_SESSION) === '1';
+        state.utilities = loadUtilities();
+        bindEvents();
+        renderUtilitiesGrid();
+        syncAuthUI();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
